@@ -22,7 +22,7 @@ type CartAddition struct {
 	Price *float64 `json:"price,omitempty"`
 	// If this cart addition is based on a recommendation request, `recommId` is the id of the clicked recommendation.
 	RecommId *string `json:"recommId,omitempty"`
-	// A dictionary of additional data for the interaction.
+	// Additional data associated with the interaction. The expected structure is defined for specific use cases and will be provided by the Recombee Support team when applicable.
 	AdditionalData *map[string]interface{} `json:"additionalData,omitempty"`
 }
 

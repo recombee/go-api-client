@@ -5,6 +5,7 @@ package test
 import (
 	"github.com/recombee/go-api-client/v6/recombee/bindings"
 	"testing"
+	"time"
 )
 
 func TestSearchItems(t *testing.T) {
@@ -37,4 +38,20 @@ func TestSearchItems(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertEqual(t, 1, len(resp.Recomms))
+
+	// it 'with facets'
+	resp2, err = client.NewCreateFacet("str_property", "itemProperty", "Test Facet").Send()
+	if err != nil {
+		t.Fatal(err)
+	}
+	time.Sleep(35 * time.Second)
+	resp, err = client.NewSearchItems("entity_id", "hell", 9).SetFacets(bindings.FacetsRequest{List: &[]string{"str_property"}}).Send()
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertEqual(t, 1, len(resp.Facets.Values))
+
+	// it 'fails with empty facets list'
+	resp, err = client.NewSearchItems("entity_id", "hell", 9).SetFacets(bindings.FacetsRequest{List: &[]string{}}).Send()
+	checkErrorResponse(t, err, 400)
 }

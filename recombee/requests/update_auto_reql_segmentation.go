@@ -37,7 +37,7 @@ func NewUpdateAutoReqlSegmentation(client ApiClient, segmentationId string) *Upd
 }
 
 // SetExpression sets the expression parameter.
-// ReQL expression that returns for each item a set with IDs of segments to which the item belongs
+// ReQL expression that returns for each item a set with IDs of Segments to which the item belongs
 func (r *UpdateAutoReqlSegmentation) SetExpression(expression string) *UpdateAutoReqlSegmentation {
 	r.BodyParameters["expression"] = expression
 	return r

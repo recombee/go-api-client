@@ -11,7 +11,7 @@ import (
 )
 
 // RecommendUsersToUser Gets users similar to the given user, based on the user's past interactions (purchases, ratings, etc.) and values of properties.
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 // The returned users are sorted by similarity (the first user being the most similar).
 type RecommendUsersToUser struct {
 	ApiRequest
@@ -20,7 +20,7 @@ type RecommendUsersToUser struct {
 
 // NewRecommendUsersToUser creates RecommendUsersToUser request.
 // Gets users similar to the given user, based on the user's past interactions (purchases, ratings, etc.) and values of properties.
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 // The returned users are sorted by similarity (the first user being the most similar).
 func NewRecommendUsersToUser(client ApiClient, userId string, count int) *RecommendUsersToUser {
 
@@ -141,7 +141,7 @@ func (r *RecommendUsersToUser) SetBooster(booster string) *RecommendUsersToUser 
 
 // SetLogic sets the logic parameter.
 // Logic specifies the particular behavior of the recommendation models. You can pick tailored logic for your domain and use case.
-// See [this section](https://docs.recombee.com/recommendation_logics) for a list of available logics and other details.
+// See [this section](https://docs.recombee.com/logics) for a list of available logics and other details.
 // The difference between `logic` and `scenario` is that `logic` specifies mainly behavior, while `scenario` specifies the place where recommendations are shown to the users.
 // Logic can also be set to a [scenario](https://docs.recombee.com/scenarios) in the [Admin UI](https://admin.recombee.com).
 func (r *RecommendUsersToUser) SetLogic(logic bindings.Logic) *RecommendUsersToUser {

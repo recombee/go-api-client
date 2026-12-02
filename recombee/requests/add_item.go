@@ -9,16 +9,16 @@ import (
 	timepkg "time" // avoid collision with param name
 )
 
-// AddItem Adds new item of the given `itemId` to the items catalog.
-// All the item properties for the newly created items are set to null.
+// AddItem Adds a new item of the given `itemId` to the items catalog.
+// All the item properties for the newly created item are set to null.
 type AddItem struct {
 	ApiRequest
 	client ApiClient
 }
 
 // NewAddItem creates AddItem request.
-// Adds new item of the given `itemId` to the items catalog.
-// All the item properties for the newly created items are set to null.
+// Adds a new item of the given `itemId` to the items catalog.
+// All the item properties for the newly created item are set to null.
 func NewAddItem(client ApiClient, itemId string) *AddItem {
 
 	bodyParameters := map[string]interface{}{}

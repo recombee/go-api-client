@@ -12,4 +12,8 @@ type SearchResponse struct {
 	NumberNextRecommsCalls *int `json:"numberNextRecommsCalls,omitempty"`
 	// Name of AB-testing group to which the request belongs if there is a custom AB-testing running.
 	AbGroup *string `json:"abGroup,omitempty"`
+	// Facets computed for the search results. It is returned when the `facets` parameter is used in the request (Search Items only).
+	Facets FacetsResponse `json:"facets,omitempty"`
+	// Total number of the items matching the request. It is returned together with `facets`, when the `facets` parameter is used in the request (Search Items only).
+	TotalCount *int `json:"totalCount,omitempty"`
 }

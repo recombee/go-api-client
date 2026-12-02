@@ -17,8 +17,8 @@ import (
 //   - Recommending the related artists to a particular genre (assuming songs are the Items)
 //
 // You need to set the used context and result Segmentation the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
-// The returned segments are sorted by relevance (first segment being the most relevant).
-// It is also possible to use POST HTTP method (for example in case of very long ReQL filter) - query parameters then become body parameters.
+// The returned Segments are sorted by relevance (first Segment being the most relevant).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 type RecommendItemSegmentsToItemSegment struct {
 	ApiRequest
 	client ApiClient
@@ -32,8 +32,8 @@ type RecommendItemSegmentsToItemSegment struct {
 //   - Recommending the related artists to a particular genre (assuming songs are the Items)
 //
 // You need to set the used context and result Segmentation the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
-// The returned segments are sorted by relevance (first segment being the most relevant).
-// It is also possible to use POST HTTP method (for example in case of very long ReQL filter) - query parameters then become body parameters.
+// The returned Segments are sorted by relevance (first Segment being the most relevant).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func NewRecommendItemSegmentsToItemSegment(client ApiClient, contextSegmentId string, targetUserId string, count int) *RecommendItemSegmentsToItemSegment {
 
 	bodyParameters := map[string]interface{}{
@@ -74,14 +74,14 @@ func (r *RecommendItemSegmentsToItemSegment) SetCascadeCreate(cascadeCreate bool
 }
 
 // SetFilter sets the filter parameter.
-// Boolean-returning [ReQL](https://docs.recombee.com/reql) expression which allows you to filter recommended segments based on the `segmentationId`.
+// Boolean-returning [ReQL](https://docs.recombee.com/reql) expression which allows you to filter recommended Segments based on the `segmentationId`.
 func (r *RecommendItemSegmentsToItemSegment) SetFilter(filter string) *RecommendItemSegmentsToItemSegment {
 	r.BodyParameters["filter"] = filter
 	return r
 }
 
 // SetBooster sets the booster parameter.
-// Number-returning [ReQL](https://docs.recombee.com/reql) expression which allows you to boost recommendation rate of some segments based on the `segmentationId`.
+// Number-returning [ReQL](https://docs.recombee.com/reql) expression which allows you to boost recommendation rate of some Segments based on the `segmentationId`.
 func (r *RecommendItemSegmentsToItemSegment) SetBooster(booster string) *RecommendItemSegmentsToItemSegment {
 	r.BodyParameters["booster"] = booster
 	return r
@@ -89,7 +89,7 @@ func (r *RecommendItemSegmentsToItemSegment) SetBooster(booster string) *Recomme
 
 // SetLogic sets the logic parameter.
 // Logic specifies the particular behavior of the recommendation models. You can pick tailored logic for your domain and use case.
-// See [this section](https://docs.recombee.com/recommendation_logics) for a list of available logics and other details.
+// See [this section](https://docs.recombee.com/logics) for a list of available logics and other details.
 // The difference between `logic` and `scenario` is that `logic` specifies mainly behavior, while `scenario` specifies the place where recommendations are shown to the users.
 // Logic can also be set to a [scenario](https://docs.recombee.com/scenarios) in the [Admin UI](https://admin.recombee.com).
 func (r *RecommendItemSegmentsToItemSegment) SetLogic(logic bindings.Logic) *RecommendItemSegmentsToItemSegment {

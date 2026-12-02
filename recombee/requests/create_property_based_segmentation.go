@@ -9,18 +9,18 @@ import (
 	timepkg "time" // avoid collision with param name
 )
 
-// CreatePropertyBasedSegmentation Creates a Segmentation that splits the items into segments based on values of a particular item property.
-// A segment is created for each unique value of the property.
-// In case of `set` properties, a segment is created for each value in the set. Item belongs to all these segments.
+// CreatePropertyBasedSegmentation Creates a Segmentation that splits the items into Segments based on values of a particular item property.
+// A Segment is created for each unique value of the property.
+// In case of `set` properties, a Segment is created for each value in the set. Item belongs to all these Segments.
 type CreatePropertyBasedSegmentation struct {
 	ApiRequest
 	client ApiClient
 }
 
 // NewCreatePropertyBasedSegmentation creates CreatePropertyBasedSegmentation request.
-// Creates a Segmentation that splits the items into segments based on values of a particular item property.
-// A segment is created for each unique value of the property.
-// In case of `set` properties, a segment is created for each value in the set. Item belongs to all these segments.
+// Creates a Segmentation that splits the items into Segments based on values of a particular item property.
+// A Segment is created for each unique value of the property.
+// In case of `set` properties, a Segment is created for each value in the set. Item belongs to all these Segments.
 func NewCreatePropertyBasedSegmentation(client ApiClient, segmentationId string, sourceType string, propertyName string) *CreatePropertyBasedSegmentation {
 
 	bodyParameters := map[string]interface{}{

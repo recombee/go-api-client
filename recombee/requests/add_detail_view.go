@@ -68,7 +68,7 @@ func (r *AddDetailView) SetRecommId(recommId string) *AddDetailView {
 }
 
 // SetAdditionalData sets the additionalData parameter.
-// A dictionary of additional data for the interaction.
+// Additional data associated with the interaction. The expected structure is defined for specific use cases and will be provided by the Recombee Support team when applicable.
 func (r *AddDetailView) SetAdditionalData(additionalData map[string]interface{}) *AddDetailView {
 	r.BodyParameters["additionalData"] = additionalData
 	return r

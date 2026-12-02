@@ -75,7 +75,7 @@ func (r *AddCartAddition) SetRecommId(recommId string) *AddCartAddition {
 }
 
 // SetAdditionalData sets the additionalData parameter.
-// A dictionary of additional data for the interaction.
+// Additional data associated with the interaction. The expected structure is defined for specific use cases and will be provided by the Recombee Support team when applicable.
 func (r *AddCartAddition) SetAdditionalData(additionalData map[string]interface{}) *AddCartAddition {
 	r.BodyParameters["additionalData"] = additionalData
 	return r

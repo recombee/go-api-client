@@ -22,7 +22,7 @@ type ViewPortion struct {
 	Timestamp *time.Time `json:"timestamp,omitempty"`
 	// If this view portion is based on a recommendation request, `recommId` is the id of the clicked recommendation.
 	RecommId *string `json:"recommId,omitempty"`
-	// A dictionary of additional data for the interaction.
+	// Additional data associated with the interaction. The expected structure is defined for specific use cases and will be provided by the Recombee Support team when applicable.
 	AdditionalData *map[string]interface{} `json:"additionalData,omitempty"`
 	// Indicates whether the item was automatically presented to the user (e.g., in a swiping feed) or explicitly requested by the user (e.g., by clicking on a link). Defaults to `false`.
 	AutoPresented *bool `json:"autoPresented,omitempty"`

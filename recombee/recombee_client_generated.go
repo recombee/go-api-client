@@ -7,8 +7,8 @@ import (
 )
 
 // NewAddItem creates AddItem request.
-// Adds new item of the given `itemId` to the items catalog.
-// All the item properties for the newly created items are set to null.
+// Adds a new item of the given `itemId` to the items catalog.
+// All the item properties for the newly created item are set to null.
 func (c *RecombeeClient) NewAddItem(itemId string) *requests.AddItem {
 	return requests.NewAddItem(c, itemId)
 }
@@ -324,8 +324,8 @@ func (c *RecombeeClient) NewListUserViewPortions(userId string) *requests.ListUs
 // The returned items are sorted by relevance (the first item being the most relevant).
 // Besides the recommended items, also a unique `recommId` is returned in the response. It can be used to:
 // - Let Recombee know that this recommendation was successful (e.g., user clicked one of the recommended items). See [Reported metrics](https://docs.recombee.com/admin_ui#reported-metrics).
-// - Get subsequent recommended items when the user scrolls down (*infinite scroll*) or goes to the next page. See [Recommend Next Items](https://docs.recombee.com/api#recommend-next-items).
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// - Get subsequent recommended items when the user scrolls down (*infinite scroll*) or goes to the next page. See [Recommend Next Items](https://docs.recombee.com/api/recommendations#recommend-next-items).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendItemsToUser(userId string, count int) *requests.RecommendItemsToUser {
 	return requests.NewRecommendItemsToUser(c, userId, count)
 }
@@ -335,8 +335,8 @@ func (c *RecombeeClient) NewRecommendItemsToUser(userId string, count int) *requ
 // The returned items are sorted by relevance (the first item being the most relevant).
 // Besides the recommended items, also a unique `recommId` is returned in the response. It can be used to:
 // - Let Recombee know that this recommendation was successful (e.g., user clicked one of the recommended items). See [Reported metrics](https://docs.recombee.com/admin_ui#reported-metrics).
-// - Get subsequent recommended items when the user scrolls down (*infinite scroll*) or goes to the next page. See [Recommend Next Items](https://docs.recombee.com/api#recommend-next-items).
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// - Get subsequent recommended items when the user scrolls down (*infinite scroll*) or goes to the next page. See [Recommend Next Items](https://docs.recombee.com/api/recommendations#recommend-next-items).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendItemsToItem(itemId string, targetUserId string, count int) *requests.RecommendItemsToItem {
 	return requests.NewRecommendItemsToItem(c, itemId, targetUserId, count)
 }
@@ -349,7 +349,7 @@ func (c *RecombeeClient) NewRecommendItemsToItem(itemId string, targetUserId str
 // - Recommending products produced by a particular brand
 // You need to set the used context Segmentation in the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
 // The returned items are sorted by relevance (the first item being the most relevant).
-// It is also possible to use the POST HTTP method (for example, in the case of a very long ReQL filter) — query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendItemsToItemSegment(contextSegmentId string, targetUserId string, count int) *requests.RecommendItemsToItemSegment {
 	return requests.NewRecommendItemsToItemSegment(c, contextSegmentId, targetUserId, count)
 }
@@ -358,23 +358,24 @@ func (c *RecombeeClient) NewRecommendItemsToItemSegment(contextSegmentId string,
 // Returns items that shall be shown to a user as next recommendations when the user e.g. scrolls the page down (*infinite scroll*) or goes to the next page.
 // It accepts `recommId` of a base recommendation request (e.g., request from the first page) and the number of items that shall be returned (`count`).
 // The base request can be one of:
-//   - [Recommend Items to Item](https://docs.recombee.com/api#recommend-items-to-item)
-//   - [Recommend Items to User](https://docs.recombee.com/api#recommend-items-to-user)
-//   - [Recommend Items to Item Segment](https://docs.recombee.com/api#recommend-items-to-item-segment)
-//   - [Search Items](https://docs.recombee.com/api#search-items)
+//   - [Recommend Items to Item](https://docs.recombee.com/api/recommendations#recommend-items-to-item)
+//   - [Recommend Items to User](https://docs.recombee.com/api/recommendations#recommend-items-to-user)
+//   - [Recommend Items to Item Segment](https://docs.recombee.com/api/recommendations#recommend-items-to-item-segment)
+//   - [Search Items](https://docs.recombee.com/api/search#search-items)
 //
 // All the other parameters are inherited from the base request.
 // *Recommend next items* can be called many times for a single `recommId` and each call returns different (previously not recommended) items.
 // The number of *Recommend next items* calls performed so far is returned in the `numberNextRecommsCalls` field.
 // *Recommend next items* can be requested up to 30 minutes after the base request or a previous *Recommend next items* call.
 // For billing purposes, each call to *Recommend next items* is counted as a separate recommendation request.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendNextItems(recommId string, count int) *requests.RecommendNextItems {
 	return requests.NewRecommendNextItems(c, recommId, count)
 }
 
 // NewRecommendUsersToUser creates RecommendUsersToUser request.
 // Gets users similar to the given user, based on the user's past interactions (purchases, ratings, etc.) and values of properties.
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 // The returned users are sorted by similarity (the first user being the most similar).
 func (c *RecombeeClient) NewRecommendUsersToUser(userId string, count int) *requests.RecommendUsersToUser {
 	return requests.NewRecommendUsersToUser(c, userId, count)
@@ -382,7 +383,7 @@ func (c *RecombeeClient) NewRecommendUsersToUser(userId string, count int) *requ
 
 // NewRecommendUsersToItem creates RecommendUsersToItem request.
 // Recommends users that are likely to be interested in the given item.
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 // The returned users are sorted by predicted interest in the item (the first user being the most interested).
 func (c *RecombeeClient) NewRecommendUsersToItem(itemId string, count int) *requests.RecommendUsersToItem {
 	return requests.NewRecommendUsersToItem(c, itemId, count)
@@ -397,8 +398,8 @@ func (c *RecombeeClient) NewRecommendUsersToItem(itemId string, count int) *requ
 //   - Recommending the top artists for the user
 //
 // You need to set the used Segmentation the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
-// The returned segments are sorted by relevance (first segment being the most relevant).
-// It is also possible to use POST HTTP method (for example in case of very long ReQL filter) - query parameters then become body parameters.
+// The returned Segments are sorted by relevance (first Segment being the most relevant).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendItemSegmentsToUser(userId string, count int) *requests.RecommendItemSegmentsToUser {
 	return requests.NewRecommendItemSegmentsToUser(c, userId, count)
 }
@@ -412,8 +413,8 @@ func (c *RecombeeClient) NewRecommendItemSegmentsToUser(userId string, count int
 //   - Recommending the related artists
 //
 // You need to set the used Segmentation the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
-// The returned segments are sorted by relevance (first segment being the most relevant).
-// It is also possible to use POST HTTP method (for example in case of very long ReQL filter) - query parameters then become body parameters.
+// The returned Segments are sorted by relevance (first Segment being the most relevant).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendItemSegmentsToItem(itemId string, targetUserId string, count int) *requests.RecommendItemSegmentsToItem {
 	return requests.NewRecommendItemSegmentsToItem(c, itemId, targetUserId, count)
 }
@@ -426,8 +427,8 @@ func (c *RecombeeClient) NewRecommendItemSegmentsToItem(itemId string, targetUse
 //   - Recommending the related artists to a particular genre (assuming songs are the Items)
 //
 // You need to set the used context and result Segmentation the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
-// The returned segments are sorted by relevance (first segment being the most relevant).
-// It is also possible to use POST HTTP method (for example in case of very long ReQL filter) - query parameters then become body parameters.
+// The returned Segments are sorted by relevance (first Segment being the most relevant).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendItemSegmentsToItemSegment(contextSegmentId string, targetUserId string, count int) *requests.RecommendItemSegmentsToItemSegment {
 	return requests.NewRecommendItemSegmentsToItemSegment(c, contextSegmentId, targetUserId, count)
 }
@@ -436,16 +437,17 @@ func (c *RecombeeClient) NewRecommendItemSegmentsToItemSegment(contextSegmentId 
 // Returns [Item Segments](https://docs.recombee.com/segmentations) to be shown as the next recommendations when a user scrolls (e.g., within a carousel or feed of Item Segments such as brands, artists, topics, or categories).
 // The request requires the `recommId` of a base recommendation request and the number of Segments to return (`count`).
 // The base request can be one of:
-//   - [Recommend Item Segments to Item](https://docs.recombee.com/api#recommend-item-segments-to-item)
-//   - [Recommend Item Segments to User](https://docs.recombee.com/api#recommend-item-segments-to-user)
-//   - [Recommend Item Segments to Item Segment](https://docs.recombee.com/api#recommend-item-segments-to-item-segment)
-//   - [Search Item Segments](https://docs.recombee.com/api#search-item-segments)
+//   - [Recommend Item Segments to Item](https://docs.recombee.com/api/recommendations#recommend-item-segments-to-item)
+//   - [Recommend Item Segments to User](https://docs.recombee.com/api/recommendations#recommend-item-segments-to-user)
+//   - [Recommend Item Segments to Item Segment](https://docs.recombee.com/api/recommendations#recommend-item-segments-to-item-segment)
+//   - [Search Item Segments](https://docs.recombee.com/api/search#search-item-segments)
 //
 // All other parameters are inherited from the base request associated with the provided `recommId`.
 // This endpoint can be called multiple times for a single `recommId`. Each call returns different Item Segments that have not been recommended in previous calls.
 // The number of calls made so far is returned in the `numberNextRecommsCalls` field.
 // Requests can be made up to 30 minutes after the base request or the most recent Recommend Next Item Segments call.
 // For billing purposes, each call to this endpoint is counted as a separate recommendation request.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewRecommendNextItemSegments(recommId string, count int) *requests.RecommendNextItemSegments {
 	return requests.NewRecommendNextItemSegments(c, recommId, count)
 }
@@ -453,57 +455,57 @@ func (c *RecombeeClient) NewRecommendNextItemSegments(recommId string, count int
 // NewCompositeRecommendation creates CompositeRecommendation request.
 // Composite Recommendation returns both a *source entity* (e.g., an Item or [Item Segment](https://docs.recombee.com/segmentations)) and a list of related recommendations in a single response.
 // It is ideal for use cases such as personalized homepage sections (*Articles from <category>*), *Because You Watched <movie>*, or *Artists Related to Your Favorite Artist <artist>*.
-// See detailed **examples and configuration guidance** in the [Composite Scenarios documentation](https://docs.recombee.com/scenarios#composite-recommendations).
+// See detailed **examples and configuration guidance** in the [Composite Scenarios documentation](https://docs.recombee.com/scenarios/composite-recommendations).
 // **Structure**
 // The endpoint operates in two stages:
 // 1. Recommends the *source* (e.g., an Item Segment or item) to the user.
 // 2. Recommends *results* (items or Item Segments) related to that *source*.
 // For example, *Articles from <category>* can be decomposed into:
-//   - [Recommend Item Segments To User](https://docs.recombee.com/api#recommend-item-segments-to-user) to find the category.
-//   - [Recommend Items To Item Segment](https://docs.recombee.com/api#recommend-items-to-item-segment) to recommend articles from that category.
+//   - [Recommend Item Segments To User](https://docs.recombee.com/api/recommendations#recommend-item-segments-to-user) to find the category.
+//   - [Recommend Items To Item Segment](https://docs.recombee.com/api/recommendations#recommend-items-to-item-segment) to recommend articles from that category.
 //
-// Since the first step uses [Recommend Item Segments To User](https://docs.recombee.com/api#recommend-items-to-user), you must include the `userId` parameter in the *Composite Recommendation* request.
+// Since the first step uses [Recommend Item Segments To User](https://docs.recombee.com/api/recommendations#recommend-items-to-user), you must include the `userId` parameter in the *Composite Recommendation* request.
 // Each *Composite Recommendation* counts as a single recommendation API request for billing.
 // **Stage-specific Parameters**
-// Additional parameters can be supplied via [sourceSettings](https://docs.recombee.com/api#composite-recommendation-param-sourceSettings) and [resultSettings](https://docs.recombee.com/api#composite-recommendation-param-resultSettings).
+// Additional parameters can be supplied via [sourceSettings](https://docs.recombee.com/api/recommendations#composite-recommendation-param-sourceSettings) and [resultSettings](https://docs.recombee.com/api/recommendations#composite-recommendation-param-resultSettings).
 // In the example above:
-//   - `sourceSettings` may include any parameter valid for [Recommend Item Segments To User](https://docs.recombee.com/api#recommend-items-to-user) (e.g., `filter`, `booster`).
-//   - `resultSettings` may include any parameter valid for [Recommend Items To Item Segment](https://docs.recombee.com/api#recommend-items-to-item-segment).
+//   - `sourceSettings` may include any parameter valid for [Recommend Item Segments To User](https://docs.recombee.com/api/recommendations#recommend-items-to-user) (e.g., `filter`, `booster`).
+//   - `resultSettings` may include any parameter valid for [Recommend Items To Item Segment](https://docs.recombee.com/api/recommendations#recommend-items-to-item-segment).
 //
-// See [this example](https://docs.recombee.com/api#composite-recommendation-example-setting-parameters-for-individual-stages) for more details.
+// See [this example](https://docs.recombee.com/api/recommendations#composite-recommendation-example-setting-parameters-for-individual-stages) for more details.
 func (c *RecombeeClient) NewCompositeRecommendation(scenario string, count int) *requests.CompositeRecommendation {
 	return requests.NewCompositeRecommendation(c, scenario, count)
 }
 
 // NewSearchItems creates SearchItems request.
-// Full-text personalized search. The results are based on the provided `searchQuery` and also on the user's past interactions (purchases, ratings, etc.) with the items (items more suitable for the user are preferred in the results).
+// Personalized search. The results are based on the provided `searchQuery` and also on the user's past interactions (purchases, ratings, etc.) with the items (items more suitable for the user are preferred in the results).
 // All the string and set item properties are indexed by the search engine.
 // This endpoint should be used in a search box on your website/app. It can be called multiple times as the user is typing the query in order to get the most viable suggestions based on the current state of the query, or once after submitting the whole query.
 // The returned items are sorted by relevance (the first item being the most relevant).
 // Besides the recommended items, also a unique `recommId` is returned in the response. It can be used to:
 // - Let Recombee know that this search was successful (e.g., user clicked one of the recommended items). See [Reported metrics](https://docs.recombee.com/admin_ui#reported-metrics).
-// - Get subsequent search results when the user scrolls down or goes to the next page. See [Recommend Next Items](https://docs.recombee.com/api#recommend-next-items).
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// - Get subsequent search results when the user scrolls down or goes to the next page. See [Recommend Next Items](https://docs.recombee.com/api/recommendations#recommend-next-items).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewSearchItems(userId string, searchQuery string, count int) *requests.SearchItems {
 	return requests.NewSearchItems(c, userId, searchQuery, count)
 }
 
 // NewSearchItemSegments creates SearchItemSegments request.
-// Full-text personalized search that returns Segments from a Segmentation. The results are based on the provided `searchQuery` and also on the user's past interactions (purchases, ratings, etc.).
+// Personalized search that returns Segments from a Segmentation. The results are based on the provided `searchQuery` and also on the user's past interactions (purchases, ratings, etc.).
 // Based on the used Segmentation, this endpoint can be used for example for:
 //   - Searching within categories or brands
 //   - Searching within genres or artists
 //
 // For example if the user is searching for "iPhone" this endpoint can return "cell phones" category.
 // You need to set the used Segmentation the Admin UI in the Scenario settings prior to using this endpoint.
-// The returned segments are sorted by relevance (first segment being the most relevant).
-// It is also possible to use POST HTTP method (for example in case of very long ReQL filter) - query parameters then become body parameters.
+// The returned Segments are sorted by relevance (first Segment being the most relevant).
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func (c *RecombeeClient) NewSearchItemSegments(userId string, searchQuery string, count int) *requests.SearchItemSegments {
 	return requests.NewSearchItemSegments(c, userId, searchQuery, count)
 }
 
 // NewAddSearchSynonym creates AddSearchSynonym request.
-// Adds a new synonym for the [Search items](https://docs.recombee.com/api#search-items).
+// Adds a new synonym for the [Search items](https://docs.recombee.com/api/search#search-items).
 // When the `term` is used in the search query, the `synonym` is also used for the full-text search.
 // Unless `oneWay=true`, it works also in the opposite way (`synonym` -> `term`).
 // An example of a synonym can be `science fiction` for the term `sci-fi`.
@@ -524,15 +526,34 @@ func (c *RecombeeClient) NewDeleteAllSearchSynonyms() *requests.DeleteAllSearchS
 }
 
 // NewDeleteSearchSynonym creates DeleteSearchSynonym request.
-// Deletes synonym of the given `id`. This synonym is no longer taken into account in the [Search items](https://docs.recombee.com/api#search-items).
+// Deletes synonym of the given `id`. This synonym is no longer taken into account in the [Search items](https://docs.recombee.com/api/search#search-items).
 func (c *RecombeeClient) NewDeleteSearchSynonym(id string) *requests.DeleteSearchSynonym {
 	return requests.NewDeleteSearchSynonym(c, id)
 }
 
+// NewCreateFacet creates CreateFacet request.
+// Creates a Facet, which makes an [item property](https://docs.recombee.com/api/item-properties) or an [item Segmentation](https://docs.recombee.com/api/segmentations) available for [faceted search](https://docs.recombee.com/api/search#request-search-items).
+// The source of the Facet must already exist. The `facetId` is also the ID of the source (the item property or the Segmentation), and the source cannot be changed afterwards.
+func (c *RecombeeClient) NewCreateFacet(facetId string, sourceType string, label string) *requests.CreateFacet {
+	return requests.NewCreateFacet(c, facetId, sourceType, label)
+}
+
+// NewDeleteFacet creates DeleteFacet request.
+// Deletes the Facet of the given `facetId`.
+func (c *RecombeeClient) NewDeleteFacet(facetId string) *requests.DeleteFacet {
+	return requests.NewDeleteFacet(c, facetId)
+}
+
+// NewListFacets creates ListFacets request.
+// Gets the list of all the Facets in your database, including the disabled ones.
+func (c *RecombeeClient) NewListFacets() *requests.ListFacets {
+	return requests.NewListFacets(c)
+}
+
 // NewCreatePropertyBasedSegmentation creates CreatePropertyBasedSegmentation request.
-// Creates a Segmentation that splits the items into segments based on values of a particular item property.
-// A segment is created for each unique value of the property.
-// In case of `set` properties, a segment is created for each value in the set. Item belongs to all these segments.
+// Creates a Segmentation that splits the items into Segments based on values of a particular item property.
+// A Segment is created for each unique value of the property.
+// In case of `set` properties, a Segment is created for each value in the set. Item belongs to all these Segments.
 func (c *RecombeeClient) NewCreatePropertyBasedSegmentation(segmentationId string, sourceType string, propertyName string) *requests.CreatePropertyBasedSegmentation {
 	return requests.NewCreatePropertyBasedSegmentation(c, segmentationId, sourceType, propertyName)
 }
@@ -545,7 +566,7 @@ func (c *RecombeeClient) NewUpdatePropertyBasedSegmentation(segmentationId strin
 
 // NewCreateAutoReqlSegmentation creates CreateAutoReqlSegmentation request.
 // Segment the items using a [ReQL](https://docs.recombee.com/reql) expression.
-// For each item, the expression should return a set that contains IDs of segments to which the item belongs to.
+// For each item, the expression should return a set that contains IDs of Segments to which the item belongs to.
 func (c *RecombeeClient) NewCreateAutoReqlSegmentation(segmentationId string, sourceType string, expression string) *requests.CreateAutoReqlSegmentation {
 	return requests.NewCreateAutoReqlSegmentation(c, segmentationId, sourceType, expression)
 }
@@ -558,7 +579,7 @@ func (c *RecombeeClient) NewUpdateAutoReqlSegmentation(segmentationId string) *r
 
 // NewCreateManualReqlSegmentation creates CreateManualReqlSegmentation request.
 // Segment the items using multiple [ReQL](https://docs.recombee.com/reql) filters.
-// Use the Add Manual ReQL Items Segment endpoint to create the individual segments.
+// Use the Add Manual ReQL Segment endpoint to create the individual Segments.
 func (c *RecombeeClient) NewCreateManualReqlSegmentation(segmentationId string, sourceType string) *requests.CreateManualReqlSegmentation {
 	return requests.NewCreateManualReqlSegmentation(c, segmentationId, sourceType)
 }
@@ -571,7 +592,7 @@ func (c *RecombeeClient) NewUpdateManualReqlSegmentation(segmentationId string) 
 
 // NewAddManualReqlSegment creates AddManualReqlSegment request.
 // Adds a new Segment into a Manual ReQL Segmentation.
-// The new Segment is defined by a [ReQL](https://docs.recombee.com/reql) filter that returns `true` for an item in case that this item belongs to the segment.
+// The new Segment is defined by a [ReQL](https://docs.recombee.com/reql) filter that returns `true` for an item in case that this item belongs to the Segment.
 func (c *RecombeeClient) NewAddManualReqlSegment(segmentationId string, segmentId string, filter string) *requests.AddManualReqlSegment {
 	return requests.NewAddManualReqlSegment(c, segmentationId, segmentId, filter)
 }

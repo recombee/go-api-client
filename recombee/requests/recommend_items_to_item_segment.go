@@ -17,7 +17,7 @@ import (
 // - Recommending products produced by a particular brand
 // You need to set the used context Segmentation in the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
 // The returned items are sorted by relevance (the first item being the most relevant).
-// It is also possible to use the POST HTTP method (for example, in the case of a very long ReQL filter) — query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 type RecommendItemsToItemSegment struct {
 	ApiRequest
 	client ApiClient
@@ -31,7 +31,7 @@ type RecommendItemsToItemSegment struct {
 // - Recommending products produced by a particular brand
 // You need to set the used context Segmentation in the Admin UI in the [Scenario settings](https://docs.recombee.com/scenarios) prior to using this endpoint.
 // The returned items are sorted by relevance (the first item being the most relevant).
-// It is also possible to use the POST HTTP method (for example, in the case of a very long ReQL filter) — query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 func NewRecommendItemsToItemSegment(client ApiClient, contextSegmentId string, targetUserId string, count int) *RecommendItemsToItemSegment {
 
 	bodyParameters := map[string]interface{}{
@@ -159,7 +159,7 @@ func (r *RecommendItemsToItemSegment) SetBooster(booster string) *RecommendItems
 
 // SetLogic sets the logic parameter.
 // Logic specifies the particular behavior of the recommendation models. You can pick tailored logic for your domain and use case.
-// See [this section](https://docs.recombee.com/recommendation_logics) for a list of available logics and other details.
+// See [this section](https://docs.recombee.com/logics) for a list of available logics and other details.
 // The difference between `logic` and `scenario` is that `logic` specifies mainly behavior, while `scenario` specifies the place where recommendations are shown to the users.
 // Logic can also be set to a [scenario](https://docs.recombee.com/scenarios) in the [Admin UI](https://admin.recombee.com).
 func (r *RecommendItemsToItemSegment) SetLogic(logic bindings.Logic) *RecommendItemsToItemSegment {

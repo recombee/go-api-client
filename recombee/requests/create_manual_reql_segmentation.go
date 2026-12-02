@@ -10,7 +10,7 @@ import (
 )
 
 // CreateManualReqlSegmentation Segment the items using multiple [ReQL](https://docs.recombee.com/reql) filters.
-// Use the Add Manual ReQL Items Segment endpoint to create the individual segments.
+// Use the Add Manual ReQL Segment endpoint to create the individual Segments.
 type CreateManualReqlSegmentation struct {
 	ApiRequest
 	client ApiClient
@@ -18,7 +18,7 @@ type CreateManualReqlSegmentation struct {
 
 // NewCreateManualReqlSegmentation creates CreateManualReqlSegmentation request.
 // Segment the items using multiple [ReQL](https://docs.recombee.com/reql) filters.
-// Use the Add Manual ReQL Items Segment endpoint to create the individual segments.
+// Use the Add Manual ReQL Segment endpoint to create the individual Segments.
 func NewCreateManualReqlSegmentation(client ApiClient, segmentationId string, sourceType string) *CreateManualReqlSegmentation {
 
 	bodyParameters := map[string]interface{}{

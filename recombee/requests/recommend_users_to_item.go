@@ -11,7 +11,7 @@ import (
 )
 
 // RecommendUsersToItem Recommends users that are likely to be interested in the given item.
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 // The returned users are sorted by predicted interest in the item (the first user being the most interested).
 type RecommendUsersToItem struct {
 	ApiRequest
@@ -20,7 +20,7 @@ type RecommendUsersToItem struct {
 
 // NewRecommendUsersToItem creates RecommendUsersToItem request.
 // Recommends users that are likely to be interested in the given item.
-// It is also possible to use POST HTTP method (for example in the case of a very long ReQL filter) - query parameters then become body parameters.
+// It is also possible to use GET HTTP method - body parameters then become query parameters.
 // The returned users are sorted by predicted interest in the item (the first user being the most interested).
 func NewRecommendUsersToItem(client ApiClient, itemId string, count int) *RecommendUsersToItem {
 
@@ -141,7 +141,7 @@ func (r *RecommendUsersToItem) SetBooster(booster string) *RecommendUsersToItem 
 
 // SetLogic sets the logic parameter.
 // Logic specifies the particular behavior of the recommendation models. You can pick tailored logic for your domain and use case.
-// See [this section](https://docs.recombee.com/recommendation_logics) for a list of available logics and other details.
+// See [this section](https://docs.recombee.com/logics) for a list of available logics and other details.
 // The difference between `logic` and `scenario` is that `logic` specifies mainly behavior, while `scenario` specifies the place where recommendations are shown to the users.
 // Logic can also be set to a [scenario](https://docs.recombee.com/scenarios) in the [Admin UI](https://admin.recombee.com).
 func (r *RecommendUsersToItem) SetLogic(logic bindings.Logic) *RecommendUsersToItem {
